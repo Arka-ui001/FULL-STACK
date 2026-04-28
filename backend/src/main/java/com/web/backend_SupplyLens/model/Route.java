@@ -30,7 +30,7 @@ public class Route {
     private String riskLevel; //low, medium, high
     private String status; //active, rerouted, blocked
     
-    @Column(columnDefinition="TEXT")
+    @Column(columnDefinition="text")
     private String path; //Stores the display path like "Anantapur -> Kurnool"
 
     private int priority;

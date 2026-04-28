@@ -29,10 +29,10 @@ public class Shipment {
 
     private Long activeRouteOptionId; //ai route
 
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "shipment_path", columnDefinition = "text")
     private String currentPath; //set when admin selects a route
 
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "text")
     private String routeNodes; // Comma-separated list of nodes like "HAMBURG,HANOVER,FRANKFURT,MUNICH"
 
     private String assignedDriverId;

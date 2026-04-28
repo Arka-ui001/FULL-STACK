@@ -22,8 +22,7 @@ public class DriverLocation {
     private LocalDateTime lastUpdated;
     
 
-    @Column(columnDefinition = "boolean default true")
-    private boolean available; // true = no active shipment
+    private boolean available = true; // true = no active shipment
 
     public Long getId() {
         return id;
