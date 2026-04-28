@@ -2,11 +2,10 @@ services:
   # 1. Java Backend (Spring Boot)
   - type: web
     name: supplylens-backend
-    env: java
-    region: ohio
+    runtime: java
     plan: free
     buildCommand: cd backend && mvn clean install -DskipTests
-    startCommand: cd backend && java -jar target/backend-SupplyLens-0.0.1-SNAPSHOT.jar
+    startCommand: java -jar backend/target/backend-SupplyLens-0.0.1-SNAPSHOT.jar
     envVars:
       - key: DB_URL
         fromDatabase:
@@ -28,27 +27,23 @@ services:
   # 2. Python AI Service (Flask)
   - type: web
     name: supplylens-ai
-    env: python
-    region: ohio
+    runtime: python
     plan: free
     buildCommand: cd ai_service && pip install -r requirements.txt
-    startCommand: cd ai_service && python app.py
+    startCommand: python ai_service/app.py
     envVars:
       - key: JAVA_BACKEND_URL
         fromService:
           name: supplylens-backend
           property: host
       - key: GEMINI_API_KEY
-        sync: false # Set this in Render dashboard
+        sync: false
       - key: NEWS_API_KEY
-        sync: false # Set this in Render dashboard
+        sync: false
 
   # 3. Frontend (React/Vite)
-  - type: web
+  - type: static
     name: supplylens-frontend
-    env: static
-    region: ohio
-    plan: free
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: frontend/dist
     envVars:
@@ -61,4 +56,3 @@ services:
 databases:
   - name: supplylens-db
     plan: free
-    region: ohio
