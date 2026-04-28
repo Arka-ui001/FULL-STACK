@@ -87,3 +87,6 @@ run_log_final.txt
 ai_service/*.log
 ai_debug.log
 db-backup/
+scratch/
+cleanup.sql
+*.sql
