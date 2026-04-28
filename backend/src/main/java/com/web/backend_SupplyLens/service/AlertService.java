@@ -101,7 +101,13 @@ public class AlertService {
 
     private void triggerOptimization(Alert alert, List<Shipment> shipments) {
         try {
-            String pythonUrl = "http://localhost:5000/ai/optimize-route";
+            // Read AI Service URL from environment variable for deployment
+            String aiBaseUrl = System.getenv("AI_SERVICE_URL");
+            if (aiBaseUrl == null || aiBaseUrl.isEmpty()) {
+                aiBaseUrl = "http://localhost:5000";
+            }
+            
+            String pythonUrl = aiBaseUrl + "/ai/optimize-route";
             Shipment sample = shipments.get(0);
 
             java.util.Map<String, Object> requestBody = new java.util.HashMap<>();
