@@ -1,0 +1,6 @@
+flask
+networkx
+google-generativeai
+newsapi-python
+python-dotenv
+requests

@@ -1,6 +1,8 @@
 HELP.md
 target/
+backend/target/
 .mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -82,5 +84,6 @@ supply_chain_db_backup.sql
 boot_run_output.txt
 run_log.txt
 run_log_final.txt
+ai_service/*.log
 ai_debug.log
 db-backup/
