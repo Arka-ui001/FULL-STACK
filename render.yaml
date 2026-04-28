@@ -1,10 +1,10 @@
 services:
-  # 1. Java Backend
+  # 1. Java Backend (Docker)
   - type: web
     name: supplylens-backend
-    env: java
-    buildCommand: cd backend && mvn clean install -DskipTests
-    startCommand: java -jar backend/target/backend-SupplyLens-0.0.1-SNAPSHOT.jar
+    env: docker
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
     envVars:
       - key: DB_URL
         fromDatabase:
@@ -20,18 +20,20 @@ services:
           property: password
       - key: AI_SERVICE_URL
         fromService:
+          type: web
           name: supplylens-ai
           property: host
 
-  # 2. Python AI Service
+  # 2. Python AI Service (Docker)
   - type: web
     name: supplylens-ai
-    env: python
-    buildCommand: cd ai_service && pip install -r requirements.txt
-    startCommand: python ai_service/app.py
+    env: docker
+    dockerContext: ai_service
+    dockerfilePath: ai_service/Dockerfile
     envVars:
       - key: JAVA_BACKEND_URL
         fromService:
+          type: web
           name: supplylens-backend
           property: host
       - key: GEMINI_API_KEY
@@ -48,6 +50,7 @@ services:
     envVars:
       - key: VITE_API_BASE_URL
         fromService:
+          type: web
           name: supplylens-backend
           property: host
 
