@@ -1,10 +1,11 @@
 services:
-  # 1. Java Backend (Docker)
+  # 1. Java Backend
   - type: web
     name: supplylens-backend
-    env: docker
-    dockerContext: backend
-    dockerfilePath: backend/Dockerfile
+    env: java
+    plan: free
+    buildCommand: cd backend && mvn clean install -DskipTests
+    startCommand: java -jar backend/target/backend-SupplyLens-0.0.1-SNAPSHOT.jar
     envVars:
       - key: DB_URL
         fromDatabase:
@@ -24,12 +25,13 @@ services:
           name: supplylens-ai
           property: host
 
-  # 2. Python AI Service (Docker)
+  # 2. Python AI Service
   - type: web
     name: supplylens-ai
-    env: docker
-    dockerContext: ai_service
-    dockerfilePath: ai_service/Dockerfile
+    env: python
+    plan: free
+    buildCommand: cd ai_service && pip install -r requirements.txt
+    startCommand: python ai_service/app.py
     envVars:
       - key: JAVA_BACKEND_URL
         fromService:
@@ -45,6 +47,7 @@ services:
   - type: web
     name: supplylens-frontend
     env: static
+    plan: free
     buildCommand: cd frontend && npm install && npm run build
     staticPublishPath: frontend/dist
     envVars:
@@ -57,3 +60,4 @@ services:
 # 4. PostgreSQL Database
 databases:
   - name: supplylens-db
+    plan: free
