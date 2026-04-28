@@ -1,0 +1,64 @@
+services:
+  # 1. Java Backend (Spring Boot)
+  - type: web
+    name: supplylens-backend
+    env: java
+    region: ohio
+    plan: free
+    buildCommand: cd backend && mvn clean install -DskipTests
+    startCommand: cd backend && java -jar target/backend-SupplyLens-0.0.1-SNAPSHOT.jar
+    envVars:
+      - key: DB_URL
+        fromDatabase:
+          name: supplylens-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: supplylens-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: supplylens-db
+          property: password
+      - key: AI_SERVICE_URL
+        fromService:
+          name: supplylens-ai
+          property: host
+
+  # 2. Python AI Service (Flask)
+  - type: web
+    name: supplylens-ai
+    env: python
+    region: ohio
+    plan: free
+    buildCommand: cd ai_service && pip install -r requirements.txt
+    startCommand: cd ai_service && python app.py
+    envVars:
+      - key: JAVA_BACKEND_URL
+        fromService:
+          name: supplylens-backend
+          property: host
+      - key: GEMINI_API_KEY
+        sync: false # Set this in Render dashboard
+      - key: NEWS_API_KEY
+        sync: false # Set this in Render dashboard
+
+  # 3. Frontend (React/Vite)
+  - type: web
+    name: supplylens-frontend
+    env: static
+    region: ohio
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          name: supplylens-backend
+          property: host
+
+# 4. PostgreSQL Database
+databases:
+  - name: supplylens-db
+    plan: free
+    region: ohio
